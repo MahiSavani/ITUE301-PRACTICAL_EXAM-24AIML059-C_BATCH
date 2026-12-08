@@ -47,6 +47,9 @@ function Navbar() {
             <NavLink onClick={closeMenu} to="/track">
               Track parcel
             </NavLink>
+            <NavLink onClick={closeMenu} to="/agent/login">
+              Agent portal
+            </NavLink>
           </div>
           <div className="public-nav-actions">
             {isAuthenticated ? (

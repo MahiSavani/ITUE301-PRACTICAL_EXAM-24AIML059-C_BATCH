@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-<<<<<<< HEAD
 const parcelStatuses = [
   'Booked',
   'Picked Up',
@@ -28,7 +27,7 @@ const trackingEntrySchema = new mongoose.Schema(
       default: Date.now,
     },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const parcelSchema = new mongoose.Schema(
@@ -70,41 +69,11 @@ const parcelSchema = new mongoose.Schema(
       required: true,
       trim: true,
       maxlength: 500,
-=======
-const parcelSchema = new mongoose.Schema(
-  {
-    trackingNumber: {
-      type: String,
-      required: true,
-      trim: true,
-      unique: true,
-    },
-    customer: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Customer',
-      required: true,
-    },
-    originHub: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Hub',
-      required: true,
-    },
-    destinationHub: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Hub',
-      required: true,
-    },
-    weightKg: {
-      type: Number,
-      required: true,
-      min: 0.01,
->>>>>>> d1254c4 (Setup backend and MongoDB Atlas connection)
     },
     deliveryAddress: {
       type: String,
       required: true,
       trim: true,
-<<<<<<< HEAD
       maxlength: 500,
     },
     weightKg: {
@@ -132,22 +101,12 @@ const parcelSchema = new mongoose.Schema(
     trackingHistory: {
       type: [trackingEntrySchema],
       default: [],
-=======
-    },
-    status: {
-      type: String,
-      enum: ['created', 'in_transit', 'out_for_delivery', 'delivered', 'cancelled'],
-      default: 'created',
->>>>>>> d1254c4 (Setup backend and MongoDB Atlas connection)
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-<<<<<<< HEAD
 parcelSchema.index({ customerId: 1, bookingDate: -1 });
 parcelSchema.index({ status: 1, bookingDate: -1 });
 
-=======
->>>>>>> d1254c4 (Setup backend and MongoDB Atlas connection)
 module.exports = mongoose.model('Parcel', parcelSchema);

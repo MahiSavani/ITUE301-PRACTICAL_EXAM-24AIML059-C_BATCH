@@ -18,8 +18,9 @@ function Footer() {
         </div>
         <div className="footer-links">
           <span className="footer-heading">Your account</span>
-          <Link to="/login">Log in</Link>
+          <Link to="/login">Customer log in</Link>
           <Link to="/register">Create an account</Link>
+          <Link to="/agent/login">Agent / admin sign in</Link>
         </div>
         <div className="footer-contact">
           <span className="footer-heading">Here to help</span>

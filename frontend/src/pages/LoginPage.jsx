@@ -7,7 +7,8 @@ import { getRoleHomePath } from '../context/rolePaths'
 import { getApiErrorMessage } from '../services/api'
 import { loginCustomer } from '../services/authService'
 
-function LoginPage() {
+function LoginPage({ audience = 'customer' }) {
+  const isStaffLogin = audience === 'staff'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -28,14 +29,24 @@ function LoginPage() {
       if (!result.token || !result.customer) {
         throw new Error('The server response did not include a valid login session.')
       }
+      const allowedRoles = isStaffLogin ? ['agent', 'admin'] : ['customer']
+      if (!allowedRoles.includes(result.customer.role)) {
+        setError(
+          isStaffLogin
+            ? 'This account does not have staff access. Use the customer sign-in instead.'
+            : 'This account does not have customer access. Use the agent or admin sign-in instead.',
+        )
+        return
+      }
+
       signIn({ token: result.token, customer: result.customer })
       const roleHome = getRoleHomePath(result.customer.role)
-      const allowedPrefix =
-        result.customer.role === 'customer'
-          ? '/dashboard'
-          : roleHome
+      const allowedPrefix = isStaffLogin ? roleHome : '/dashboard'
       const destination =
-        returnPath?.startsWith(allowedPrefix) ? returnPath : roleHome
+        returnPath === allowedPrefix ||
+        returnPath?.startsWith(`${allowedPrefix}/`)
+          ? returnPath
+          : roleHome
       navigate(destination, { replace: true })
     } catch (requestError) {
       setError(getApiErrorMessage(requestError))
@@ -52,11 +63,19 @@ function LoginPage() {
             <Icon name="box" size={27} />
           </span>
           <div className="eyebrow eyebrow-light">Your delivery desk</div>
-          <h1>Good to have you back.</h1>
-          <p>Sign in to pick up right where your delivery journey left off.</p>
+          <h1>{isStaffLogin ? 'Welcome to your staff workspace.' : 'Good to have you back.'}</h1>
+          <p>
+            {isStaffLogin
+              ? 'Sign in to review bookings and keep parcel deliveries moving.'
+              : 'Sign in to pick up right where your delivery journey left off.'}
+          </p>
           <div className="auth-aside-note">
             <Icon name="shield" size={19} />
-            <span>Your account details are protected.</span>
+            <span>
+              {isStaffLogin
+                ? 'Staff access is limited to agent and admin accounts.'
+                : 'Your account details are protected.'}
+            </span>
           </div>
           <span aria-hidden="true" className="auth-decoration decoration-one" />
           <span aria-hidden="true" className="auth-decoration decoration-two" />
@@ -64,7 +83,7 @@ function LoginPage() {
         <div className="auth-form-panel">
           <div className="auth-form-heading">
             <span className="eyebrow">Welcome back</span>
-            <h2>Sign in to SwiftParcel</h2>
+            <h2>{isStaffLogin ? 'Agent and admin sign in' : 'Customer sign in'}</h2>
             <p>Enter your account details to continue.</p>
           </div>
           {registrationMessage && (
@@ -99,11 +118,19 @@ function LoginPage() {
               {!loading && <Icon name="arrow" size={17} />}
             </button>
           </form>
-          <p className="auth-switch">
-            New to SwiftParcel? <Link to="/register">Create an account</Link>
-          </p>
+          {isStaffLogin ? (
+            <p className="auth-switch">
+              Signing in as a customer? <Link to="/login">Customer sign in</Link>
+            </p>
+          ) : (
+            <p className="auth-switch">
+              New to SwiftParcel? <Link to="/register">Create an account</Link>
+            </p>
+          )}
           <p className="auth-footnote">
-            Sign in connects to the SwiftParcel authentication service.
+            {isStaffLogin
+              ? 'Agent and admin accounts are provided by your SwiftParcel administrator.'
+              : 'Customer sign in connects to the SwiftParcel authentication service.'}
           </p>
         </div>
       </div>

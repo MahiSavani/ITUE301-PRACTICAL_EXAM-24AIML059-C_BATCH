@@ -42,7 +42,15 @@ function App() {
             path="/login"
             element={
               <PublicLayout>
-                <LoginPage />
+                <LoginPage audience="customer" />
+              </PublicLayout>
+            }
+          />
+          <Route
+            path="/agent/login"
+            element={
+              <PublicLayout>
+                <LoginPage audience="staff" />
               </PublicLayout>
             }
           />
