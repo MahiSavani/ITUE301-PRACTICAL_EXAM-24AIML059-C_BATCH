@@ -6,27 +6,26 @@ const hubSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      minlength: 2,
-      maxlength: 100,
     },
-    code: {
-      type: String,
-      required: true,
-      trim: true,
-      uppercase: true,
-      unique: true,
-    },
-    address: {
+    city: {
       type: String,
       required: true,
       trim: true,
     },
-    isActive: {
+    pincode: {
+      type: String,
+      required: true,
+      trim: true,
+      match: [/^\d{6}$/, 'Pincode must contain exactly 6 digits'],
+    },
+    isOperational: {
       type: Boolean,
       default: true,
     },
   },
   { timestamps: true }
 );
+
+hubSchema.index({ city: 1, pincode: 1 });
 
 module.exports = mongoose.model('Hub', hubSchema);
