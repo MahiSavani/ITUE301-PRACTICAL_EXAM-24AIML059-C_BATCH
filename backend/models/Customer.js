@@ -1,5 +1,8 @@
 const mongoose = require('mongoose');
+<<<<<<< HEAD
 const bcrypt = require('bcryptjs');
+=======
+>>>>>>> d1254c4 (Setup backend and MongoDB Atlas connection)
 
 const customerSchema = new mongoose.Schema(
   {
@@ -7,10 +10,16 @@ const customerSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+<<<<<<< HEAD
+=======
+      minlength: 2,
+      maxlength: 100,
+>>>>>>> d1254c4 (Setup backend and MongoDB Atlas connection)
     },
     email: {
       type: String,
       required: true,
+<<<<<<< HEAD
       unique: true,
       trim: true,
       lowercase: true,
@@ -49,4 +58,27 @@ customerSchema.pre('save', async function () {
   }
 });
 
+=======
+      trim: true,
+      lowercase: true,
+      unique: true,
+      match: [/^\S+@\S+\.\S+$/, 'Please provide a valid email address'],
+    },
+    phone: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 7,
+      maxlength: 20,
+    },
+    address: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+  },
+  { timestamps: true }
+);
+
+>>>>>>> d1254c4 (Setup backend and MongoDB Atlas connection)
 module.exports = mongoose.model('Customer', customerSchema);
