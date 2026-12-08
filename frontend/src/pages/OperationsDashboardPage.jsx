@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import Notice from '../components/Notice'
 import StatCard from '../components/StatCard'
@@ -164,10 +165,10 @@ function OperationsDashboardPage() {
           <h1>Parcel operations</h1>
           <p>Review live bookings and record delivery status updates.</p>
         </div>
-        <a className="button button-outline" href="/track">
+        <Link className="button button-outline" to="/track">
           <Icon name="pin" size={17} />
           Public tracking
-        </a>
+        </Link>
       </section>
 
       <section aria-label="Parcel operations summary" className="stats-grid">
@@ -275,12 +276,12 @@ function OperationsDashboardPage() {
                 parcels.map((parcel) => (
                   <tr key={parcel._id}>
                     <td>
-                      <a
+                      <Link
                         className="operations-tracking-link"
-                        href={`/track?trackingId=${encodeURIComponent(parcel.trackingId)}`}
+                        to={`/track?trackingId=${encodeURIComponent(parcel.trackingId)}`}
                       >
                         {parcel.trackingId}
-                      </a>
+                      </Link>
                     </td>
                     <td>
                       <span className="operations-receiver">{parcel.receiverName}</span>
